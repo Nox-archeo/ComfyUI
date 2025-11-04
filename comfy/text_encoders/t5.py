@@ -244,6 +244,6 @@ class T5(torch.nn.Module):
             x = embeds
         else:
             x = self.shared(input_ids, out_dtype=kwargs.get("dtype", torch.float32))
-        if self.dtype not in [torch.float32, torch.float16, torch.bfloat16]:
+        if self.dtype not in [torch.float32, torch.float16, torch.float32]:
             x = torch.nan_to_num(x) #Fix for fp8 T5 base
         return self.encoder(x, attention_mask=attention_mask, **kwargs)

@@ -119,7 +119,7 @@ class AsymmetricAttention(nn.Module):
 
         # Process visual features
         # qkv_x = self.qkv_x(x)  # (B, M, 3 * dim_x)
-        # assert qkv_x.dtype == torch.bfloat16
+        # assert qkv_x.dtype == torch.float32
         # qkv_x = all_to_all_collect_tokens(
         #     qkv_x, self.num_heads
         # )  # (3, B, N, local_h, head_dim)

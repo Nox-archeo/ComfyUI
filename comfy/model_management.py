@@ -672,7 +672,7 @@ def cleanup_models():
 
 def dtype_size(dtype):
     dtype_size = 4
-    if dtype == torch.float16 or dtype == torch.bfloat16:
+    if dtype == torch.float16 or dtype == torch.float32:
         dtype_size = 2
     elif dtype == torch.float32:
         dtype_size = 4
@@ -710,7 +710,7 @@ def unet_inital_load_device(parameters, dtype):
 def maximum_vram_for_weights(device=None):
     return (get_total_memory(device) * 0.88 - minimum_inference_memory())
 
-def unet_dtype(device=None, model_params=0, supported_dtypes=[torch.float16, torch.bfloat16, torch.float32], weight_dtype=None):
+def unet_dtype(device=None, model_params=0, supported_dtypes=[torch.float16, torch.float32, torch.float32], weight_dtype=None):
     if model_params < 0:
         model_params = 1000000000000000000000
     if args.fp32_unet:
@@ -718,7 +718,7 @@ def unet_dtype(device=None, model_params=0, supported_dtypes=[torch.float16, tor
     if args.fp64_unet:
         return torch.float64
     if args.bf16_unet:
-        return torch.bfloat16
+        return torch.float32
     if args.fp16_unet:
         return torch.float16
     if args.fp8_e4m3fn_unet:
@@ -748,22 +748,22 @@ def unet_dtype(device=None, model_params=0, supported_dtypes=[torch.float16, tor
         if dt == torch.float16 and should_use_fp16(device=device, model_params=model_params):
             if torch.float16 in supported_dtypes:
                 return torch.float16
-        if dt == torch.bfloat16 and should_use_bf16(device, model_params=model_params):
-            if torch.bfloat16 in supported_dtypes:
-                return torch.bfloat16
+        if dt == torch.float32 and should_use_bf16(device, model_params=model_params):
+            if torch.float32 in supported_dtypes:
+                return torch.float32
 
     for dt in supported_dtypes:
         if dt == torch.float16 and should_use_fp16(device=device, model_params=model_params, manual_cast=True):
             if torch.float16 in supported_dtypes:
                 return torch.float16
-        if dt == torch.bfloat16 and should_use_bf16(device, model_params=model_params, manual_cast=True):
-            if torch.bfloat16 in supported_dtypes:
-                return torch.bfloat16
+        if dt == torch.float32 and should_use_bf16(device, model_params=model_params, manual_cast=True):
+            if torch.float32 in supported_dtypes:
+                return torch.float32
 
     return torch.float32
 
 # None means no manual cast
-def unet_manual_cast(weight_dtype, inference_device, supported_dtypes=[torch.float16, torch.bfloat16, torch.float32]):
+def unet_manual_cast(weight_dtype, inference_device, supported_dtypes=[torch.float16, torch.float32, torch.float32]):
     if weight_dtype == torch.float32 or weight_dtype == torch.float64:
         return None
 
@@ -772,7 +772,7 @@ def unet_manual_cast(weight_dtype, inference_device, supported_dtypes=[torch.flo
         return None
 
     bf16_supported = should_use_bf16(inference_device)
-    if bf16_supported and weight_dtype == torch.bfloat16:
+    if bf16_supported and weight_dtype == torch.float32:
         return None
 
     fp16_supported = should_use_fp16(inference_device, prioritize_performance=True)
@@ -782,8 +782,8 @@ def unet_manual_cast(weight_dtype, inference_device, supported_dtypes=[torch.flo
     for dt in supported_dtypes:
         if dt == torch.float16 and fp16_supported:
             return torch.float16
-        if dt == torch.bfloat16 and bf16_supported:
-            return torch.bfloat16
+        if dt == torch.float32 and bf16_supported:
+            return torch.float32
 
     return torch.float32
 
@@ -826,7 +826,7 @@ def text_encoder_dtype(device=None):
     elif args.fp16_text_enc:
         return torch.float16
     elif args.bf16_text_enc:
-        return torch.bfloat16
+        return torch.float32
     elif args.fp32_text_enc:
         return torch.float32
 
@@ -857,7 +857,7 @@ def vae_dtype(device=None, allowed_dtypes=[]):
     if args.fp16_vae:
         return torch.float16
     elif args.bf16_vae:
-        return torch.bfloat16
+        return torch.float32
     elif args.fp32_vae:
         return torch.float32
 
@@ -866,7 +866,7 @@ def vae_dtype(device=None, allowed_dtypes=[]):
             return d
 
         # NOTE: bfloat16 seems to work on AMD for the VAE but is extremely slow in some cases compared to fp32
-        if d == torch.bfloat16 and (not is_amd()) and should_use_bf16(device):
+        if d == torch.float32 and (not is_amd()) and should_use_bf16(device):
             return d
 
     return torch.float32
@@ -883,7 +883,7 @@ def supports_dtype(device, dtype): #TODO
         return False
     if dtype == torch.float16:
         return True
-    if dtype == torch.bfloat16:
+    if dtype == torch.float32:
         return True
     return False
 
@@ -894,7 +894,7 @@ def supports_cast(device, dtype): #TODO
         return True
     if directml_enabled: #TODO: test this
         return False
-    if dtype == torch.bfloat16:
+    if dtype == torch.float32:
         return True
     if is_device_mps(device):
         return False

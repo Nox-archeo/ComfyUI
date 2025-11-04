@@ -421,7 +421,7 @@ class Stable_Cascade_C(supported_models_base.BASE):
     unet_extra_config = {}
 
     latent_format = latent_formats.SC_Prior
-    supported_inference_dtypes = [torch.bfloat16, torch.float32]
+    supported_inference_dtypes = [torch.float32, torch.float32]
 
     sampling_settings = {
         "shift": 2.0,
@@ -467,7 +467,7 @@ class Stable_Cascade_B(Stable_Cascade_C):
     unet_extra_config = {}
 
     latent_format = latent_formats.SC_B
-    supported_inference_dtypes = [torch.float16, torch.bfloat16, torch.float32]
+    supported_inference_dtypes = [torch.float16, torch.float32, torch.float32]
 
     sampling_settings = {
         "shift": 1.0,
@@ -699,7 +699,7 @@ class Flux(supported_models_base.BASE):
 
     memory_usage_factor = 2.8
 
-    supported_inference_dtypes = [torch.bfloat16, torch.float16, torch.float32]
+    supported_inference_dtypes = [torch.float32, torch.float16, torch.float32]
 
     vae_key_prefix = ["vae."]
     text_encoder_key_prefix = ["text_encoders."]
@@ -720,7 +720,7 @@ class FluxInpaint(Flux):
         "in_channels": 96,
     }
 
-    supported_inference_dtypes = [torch.bfloat16, torch.float32]
+    supported_inference_dtypes = [torch.float32, torch.float32]
 
 class FluxSchnell(Flux):
     unet_config = {
@@ -752,7 +752,7 @@ class GenmoMochi(supported_models_base.BASE):
 
     memory_usage_factor = 2.0 #TODO
 
-    supported_inference_dtypes = [torch.bfloat16, torch.float32]
+    supported_inference_dtypes = [torch.float32, torch.float32]
 
     vae_key_prefix = ["vae."]
     text_encoder_key_prefix = ["text_encoders."]
@@ -780,7 +780,7 @@ class LTXV(supported_models_base.BASE):
 
     memory_usage_factor = 5.5 # TODO: img2vid is about 2x vs txt2vid
 
-    supported_inference_dtypes = [torch.bfloat16, torch.float32]
+    supported_inference_dtypes = [torch.float32, torch.float32]
 
     vae_key_prefix = ["vae."]
     text_encoder_key_prefix = ["text_encoders."]
@@ -808,7 +808,7 @@ class HunyuanVideo(supported_models_base.BASE):
 
     memory_usage_factor = 1.8 #TODO
 
-    supported_inference_dtypes = [torch.bfloat16, torch.float32]
+    supported_inference_dtypes = [torch.float32, torch.float32]
 
     vae_key_prefix = ["vae."]
     text_encoder_key_prefix = ["text_encoders."]
@@ -879,7 +879,7 @@ class CosmosT2V(supported_models_base.BASE):
 
     memory_usage_factor = 1.6 #TODO
 
-    supported_inference_dtypes = [torch.bfloat16, torch.float16, torch.float32] #TODO
+    supported_inference_dtypes = [torch.float32, torch.float16, torch.float32] #TODO
 
     vae_key_prefix = ["vae."]
     text_encoder_key_prefix = ["text_encoders."]
@@ -918,7 +918,7 @@ class Lumina2(supported_models_base.BASE):
     unet_extra_config = {}
     latent_format = latent_formats.Flux
 
-    supported_inference_dtypes = [torch.bfloat16, torch.float32]
+    supported_inference_dtypes = [torch.float32, torch.float32]
 
     vae_key_prefix = ["vae."]
     text_encoder_key_prefix = ["text_encoders."]
@@ -947,7 +947,7 @@ class WAN21_T2V(supported_models_base.BASE):
 
     memory_usage_factor = 1.0
 
-    supported_inference_dtypes = [torch.float16, torch.bfloat16, torch.float32]
+    supported_inference_dtypes = [torch.float16, torch.float32, torch.float32]
 
     vae_key_prefix = ["vae."]
     text_encoder_key_prefix = ["text_encoders."]
@@ -1052,7 +1052,7 @@ class HiDream(supported_models_base.BASE):
     unet_extra_config = {}
     latent_format = latent_formats.Flux
 
-    supported_inference_dtypes = [torch.bfloat16, torch.float32]
+    supported_inference_dtypes = [torch.float32, torch.float32]
 
     vae_key_prefix = ["vae."]
     text_encoder_key_prefix = ["text_encoders."]
